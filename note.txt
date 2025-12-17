@@ -1,0 +1,3 @@
+Database Name	:ignite
+Table Name	:messages
+Password	:1234

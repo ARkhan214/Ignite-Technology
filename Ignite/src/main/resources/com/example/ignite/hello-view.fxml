@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox prefHeight="650.0" prefWidth="1100.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.ignite.controller.MainController"
+      style="-fx-background-color: #F0F2F5;">
+
+    <VBox spacing="15" prefWidth="200" style="-fx-background-color: #1A237E; -fx-padding: 20;">
+        <Label text="IGNITE" style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+        <Separator opacity="0.3"/>
+        <Button text="Server Control" onAction="#showServerView" maxWidth="Infinity"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-cursor: hand;"/>
+        <Button text="Database Records" onAction="#showDatabaseView" maxWidth="Infinity"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-cursor: hand;"/>
+    </VBox>
+
+    <StackPane HBox.hgrow="ALWAYS">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+        <VBox fx:id="viewServerControl" spacing="20">
+            <Label text="Server Management" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Server IP"/><TextField fx:id="etServerIp" text="localhost"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Server Port"/><TextField fx:id="etServerPort" text="3005"/>
+                </VBox>
+            </HBox>
+            <TextArea fx:id="serverLogs" VBox.vgrow="ALWAYS" editable="false"
+                      style="-fx-font-family: 'Consolas'; -fx-control-inner-background: #212121; -fx-text-fill: #4CAF50;"/>
+            <Button fx:id="btnToggleServer" text="START SERVER" onAction="#handleServerToggle"
+                    maxWidth="Infinity" prefHeight="50" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </VBox>
+
+        <VBox fx:id="viewDatabase" spacing="20" visible="false">
+            <Label text="Database Management" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10;">
+                <Label text="Host:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="dbHost" text="localhost" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Port:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="dbPort" text="5432" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="DB Name:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="dbName" text="ignite" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="User:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="dbUser" text="postgres" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <PasswordField fx:id="dbPass" text="1234" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <HBox spacing="10" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                    <Button text="Connect" onAction="#handleDbConnect" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-background-color: #3F51B5; -fx-text-fill: white; -fx-cursor: hand;"/>
+                    <Button text="Disconnect" onAction="#handleDbDisconnect" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-cursor: hand;"/>
+                </HBox>
+            </GridPane>
+
+            <Label fx:id="lblDbStatus" text="Status: Not Connected" style="-fx-text-fill: gray;"/>
+
+            <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colServerIp" text="Server IP" prefWidth="120"/>
+                    <TableColumn fx:id="colPort" text="Port" prefWidth="80"/>
+                    <TableColumn fx:id="colClientIp" text="Client IP" prefWidth="120"/>
+                    <TableColumn fx:id="colMessage" text="Message" prefWidth="300"/>
+                    <TableColumn fx:id="colTime" text="Time" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </StackPane>
+</HBox>
